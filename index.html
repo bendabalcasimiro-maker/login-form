@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro & Inicio - SGMC</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(to right, #e2e2e2, #c9d6ff);
+        }
+        .container {
+            background: white;
+            width: 90%;            /* Ocupa el 90% del ancho en móviles */
+            max-width: 400px;      /* Pero nunca crece más de 400px en PC */
+            padding: 30px;         /* Un poco menos de padding para ganar espacio */
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+
+        /* NUEVO: Ajustes específicos para celulares */
+            @media (max-width: 480px) {
+            .container {
+            padding: 20px;     /* Más espacio interno en móviles */
+    }
+    
+    h2 {
+        font-size: 22px;   /* Título un poco más pequeño */
+    }
+
+    .social-btn {
+        width: 45px;       /* Botones sociales ligeramente más pequeños */
+        height: 45px;
+        font-size: 18px;
+    }
+}
+}
+        h2 { text-align: center; margin-bottom: 25px; color: #333; font-size: 28px; }
+        .input-group { position: relative; margin-bottom: 20px; }
+        .input-group i { position: absolute; left: 12px; top: 14px; color: #888; }
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 12px 12px 12px 38px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            outline: none;
+            transition: 0.3s;
+        }
+        .input-group input:focus { border-color: #6a5acd; }
+        button.main-btn {
+            width: 100%;
+            padding: 12px;
+            background-color: #6a5acd;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        button.main-btn:hover { background-color: #4b0082; }
+        .divider {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: #999;
+            margin: 25px 0;
+            font-size: 13px;
+        }
+        .divider::before, .divider::after { content: ''; flex: 1; border-bottom: 1px solid #eee; }
+        .divider:not(:empty)::before { margin-right: 1em; }
+        .divider:not(:empty)::after { margin-left: 1em; }
+        .social-container { display: flex; justify-content: center; gap: 20px; margin-bottom: 20px; }
+        .social-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            cursor: pointer;
+            transition: 0.3s;
+            border: 1px solid #eee;
+            background: white;
+        }
+        .social-btn:hover { transform: translateY(-3px); box-shadow: 0 5px 10px rgba(0,0,0,0.1); }
+        .google-btn { color: #DB4437; }
+        .facebook-btn { color: #4267B2; }
+        .footer-text { text-align: center; font-size: 14px; color: #666; margin-top: 15px; }
+        .footer-text a { color: #6a5acd; font-weight: bold; text-decoration: none; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="signupSection">
+            <h2>Crear Cuenta</h2>
+            <div class="input-group"><i class="fas fa-user"></i><input type="text" id="rFirstName" placeholder="Nombres"></div>
+            <div class="input-group"><i class="fas fa-user-tag"></i><input type="text" id="rLastName" placeholder="Apellidos"></div>
+            <div class="input-group"><i class="fas fa-envelope"></i><input type="email" id="rEmail" placeholder="Correo"></div>
+            <div class="input-group">
+                <i class="fas fa-stethoscope"></i>
+                <select id="rRole">
+                    <option value="" disabled selected>Selecciona tu función</option>
+                    <option value="paciente">Paciente</option>
+                    <option value="medico">Médico</option>
+                </select>
+            </div>
+            <div class="input-group"><i class="fas fa-lock"></i><input type="password" id="rPassword" placeholder="Contraseña"></div>
+            <button class="main-btn" id="submitRegister">Inscribirme</button>
+            <div class="divider">ó ingresa con</div>
+            <div class="social-container">
+                <div class="social-btn google-btn" id="googleLoginBtn"><i class="fab fa-google"></i></div>
+                <div class="social-btn facebook-btn" id="facebookLoginBtn"><i class="fab fa-facebook-f"></i></div>
+            </div>
+            <p class="footer-text">¿Ya tienes una cuenta? <a href="#" id="toLogin">Iniciar Sesión</a></p>
+        </div>
+
+        <div id="loginSection" class="hidden">
+            <h2>Bienvenido</h2>
+            <div class="input-group"><i class="fas fa-envelope"></i><input type="email" id="loginEmail" placeholder="Correo"></div>
+            <div class="input-group"><i class="fas fa-lock"></i><input type="password" id="loginPassword" placeholder="Contraseña"></div>
+            <button class="main-btn" id="submitLogin">Entrar</button>
+            <div class="divider">ó ingresa con</div>
+            <div class="social-container">
+                <div class="social-btn google-btn" onclick="document.getElementById('googleLoginBtn').click()"><i class="fab fa-google"></i></div>
+                <div class="social-btn facebook-btn" onclick="document.getElementById('facebookLoginBtn').click()"><i class="fab fa-facebook-f"></i></div>
+            </div>
+            <p class="footer-text">¿No tienes cuenta? <a href="#" id="toSignup">Regístrate</a></p>
+        </div>
+    </div>
+
+    <script>
+        const sSec = document.getElementById('signupSection');
+        const lSec = document.getElementById('loginSection');
+        document.getElementById('toLogin').onclick = (e) => { e.preventDefault(); sSec.classList.add('hidden'); lSec.classList.remove('hidden'); };
+        document.getElementById('toSignup').onclick = (e) => { e.preventDefault(); lSec.classList.add('hidden'); sSec.classList.remove('hidden'); };
+    </script>
+    <script type="module" src="script.js"></script>
+</body>
+</html>

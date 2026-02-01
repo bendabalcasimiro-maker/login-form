@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Seguro - SGMC</title>
+    <style>
+        body { padding: 30px; font-family: 'Segoe UI', sans-serif; background: linear-gradient(to right, #e2e2e2, #c9d6ff); color: #333; }
+        .header-card { background: white; padding: 20px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); margin-bottom: 20px; text-align: center; }
+        .info-panel { margin-left: 5%; margin-bottom: 20px; font-size: 18px; background: rgba(255,255,255,0.5); padding: 15px; border-radius: 10px; }
+        span { font-weight: bold; color: #4b0082; }
+        .role-section { display: none; background: white; padding: 25px; border-radius: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); margin-top: 20px; }
+        button { color: white; background-color: #6a5acd; padding: 10px 20px; border-radius: 8px; font-weight: bold; border: none; cursor: pointer; margin: 5px; transition: 0.3s; }
+        button:hover { background-color: #4b0082; transform: translateY(-2px); }
+        .btn-logout { background-color: #ff4b2b; margin-top: 30px; }
+        
+        /* Estilos Tablas y Alertas */
+        .admin-table { width: 100%; border-collapse: collapse; margin-top: 15px; background: white; }
+        .admin-table th, .admin-table td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        .admin-table th { background-color: #4b0082; color: white; }
+        .btn-delete { background-color: #ff4b2b; padding: 5px 10px; font-size: 12px; }
+        .alert-box { background-color: #d4edda; color: #155724; padding: 15px; border-radius: 10px; border: 1px solid #c3e6cb; margin-bottom: 20px; display: none; }
+    </style>
+    <script type="module" src="./homepage.js"></script>
+</head>
+<body>
+
+    <div class="header-card">
+        <h1>Bienvenido, <span id="loggedUserFName"></span></h1>
+    </div>
+
+    <div id="notificacionPaciente" class="alert-box">
+        <p>🔔 <strong>Aviso:</strong> El/la <span id="nombreNuevoMedico"></span> ha sido asignado(a) como tu médico de cabecera.</p>
+        <button onclick="marcarNotificacionLeida()" style="background-color: #155724; font-size: 12px; padding: 5px 10px;">Entendido</button>
+    </div>
+
+    <div class="info-panel">
+        <div>Usuario: <span id="loggedUserLName"></span> | Correo: <span id="loggedUserEmail"></span></div>
+        <div>Rol Actual: <span id="loggedUserRole" style="text-transform: uppercase;"></span></div>
+    </div>
+
+    <div id="content-paciente" class="role-section">
+        <h2>📋 Mi Historial Médico</h2>
+        <button id="btnVerMiHistorial">Ver mis Notas Médicas</button>
+        <div id="miHistorialContainer" style="margin-top: 20px; display: none;">
+            <div id="listaMisNotasUI" class="item-list"></div>
+        </div>
+    </div>
+
+    <div id="content-medico" class="role-section">
+        <h2>🩺 Panel de Control Médico</h2>
+        <button id="btnMisPacientes">Mis Pacientes Asignados</button>
+        <button id="btnTodosPacientes" style="background-color:#888;">Todos los Pacientes</button>
+        <div id="listaPacientesContainer" style="margin-top: 20px;">
+            <h3 id="tituloLista">Cargando lista...</h3>
+            <ul id="listaPacientesUI" style="list-style:none; padding:0;"></ul>
+        </div>
+    </div>
+
+    <div id="content-admin" class="role-section">
+        <h2>⚡ Administración Global</h2>
+        <button id="btnCargarStats">Ver Estadísticas</button>
+        <button id="btnVerAsignaciones">Gestionar Asignaciones</button>
+        <button id="btnGestionUsuarios" style="background-color:#dc3545;">Bajas de Usuarios</button>
+        
+        <div id="statsContainer" style="display: none; margin-top:20px;">
+            <p>Médicos: <span id="countMedicos">0</span> | Pacientes: <span id="countPacientes">0</span></p>
+        </div>
+
+        <div id="usuariosContainer" style="display: none; margin-top:20px;">
+            <h3>Lista de Usuarios Registrados</h3>
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Email</th>
+                        <th>Rol</th>
+                        <th>Acción</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaUsuariosUI"></tbody>
+            </table>
+        </div>
+
+        <div id="asignacionesContainer" style="display: none; margin-top:20px;">
+            <h3>Asignación de Pacientes</h3>
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Paciente</th>
+                        <th>Médico Actual</th>
+                        <th>Cambiar Médico</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaAsignacionesUI"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div id="modalMedico" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); z-index:1000;">
+        <div style="background:white; width:90%; max-width:500px; margin:50px auto; padding:25px; border-radius:15px;">
+            <h3>Nota para: <span id="nombrePacienteNota"></span></h3>
+            <textarea id="textoNota" rows="8" style="width:100%; border-radius:8px; padding:10px; border:1px solid #ccc;"></textarea>
+            <br><br>
+            <button id="btnGuardarNota">Guardar Nota</button>
+            <button id="btnAsignarme" style="background-color: #28a745; display:none;">Asignarme este Paciente</button>
+            <button onclick="document.getElementById('modalMedico').style.display='none'" style="background:#888;">Cancelar</button>
+        </div>
+    </div>
+
+    <button id="logout" class="btn-logout">Cerrar Sesión</button>
+    <script type="module" src="./homepage.js"></script>
+
+</body>
+</html>
